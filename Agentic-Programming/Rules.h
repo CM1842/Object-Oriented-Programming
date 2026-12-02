@@ -7,7 +7,6 @@ class Rules {
 public:
     bool checkMatch(const Board& board, int firstSelection, int secondSelection) const;
     void correctPair(Board& board, int firstSelection, int secondSelection);
-    void incorrectPair() const;
     void recordAttempt();
     bool gameOver(const Board& board) const;
     void displayScore() const;

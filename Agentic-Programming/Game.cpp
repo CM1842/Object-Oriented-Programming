@@ -1,7 +1,8 @@
 #include "Game.h"
 
 #include <iostream>
-#include <limits>
+#include <sstream>
+#include <string>
 
 Game::Game() {
     for (int number = 1; number <= Board::PAIRS; ++number) {
@@ -11,32 +12,39 @@ Game::Game() {
 }
 
 bool Game::inputSelection(const char* prompt, int& selection) {
-    int row = 0;
-    int column = 0;
-    std::cout << prompt << " (row and column, 1-4): ";
-    if (!(std::cin >> row >> column)) {
-        if (std::cin.eof()) return false;
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Please enter two numbers.\n";
-        return inputSelection(prompt, selection);
-    }
-    if (row < 1 || row > Board::SIZE || column < 1 || column > Board::SIZE) {
-        std::cout << "Row and column must both be from 1 to 4.\n";
-        return inputSelection(prompt, selection);
-    }
+    std::string line;
+    while (true) {
+        std::cout << prompt << " (row, column; for example 2, 3): ";
+        if (!std::getline(std::cin, line)) return false;
 
-    selection = (row - 1) * Board::SIZE + (column - 1);
-    if (board.isMatched(selection)) {
-        std::cout << "That square is already matched. Choose another.\n";
-        return inputSelection(prompt, selection);
+        // Accept either "2, 3" or "2 3" while keeping input to one line.
+        for (char& character : line) {
+            if (character == ',') character = ' ';
+        }
+        std::istringstream input(line);
+        int row = 0;
+        int column = 0;
+        std::string extra;
+        if (!(input >> row >> column) || (input >> extra)) {
+            std::cout << "Enter a row and column, such as 2, 3.\n";
+            continue;
+        }
+        if (row < 1 || row > Board::SIZE || column < 1 || column > Board::SIZE) {
+            std::cout << "Row and column must both be from 1 to 4.\n";
+            continue;
+        }
+
+        selection = (row - 1) * Board::SIZE + (column - 1);
+        if (board.isMatched(selection)) {
+            std::cout << "That square is already matched. Choose another.\n";
+            continue;
+        }
+        return true;
     }
-    return true;
 }
 
 void Game::startGame() {
-    board.createGrid(numbers);
-    if (!board.checkPairs()) {
+    if (!board.createGrid(numbers) || !board.checkPairs()) {
         std::cerr << "Could not create a valid board.\n";
         return;
     }
@@ -56,7 +64,9 @@ void Game::startGame() {
             rules.correctPair(board, pSelection, cSelection);
         } else {
             board.displayBoard(pSelection, cSelection);
-            rules.incorrectPair();
+            std::cout << "Those numbers do not match. Press Enter to hide them.";
+            std::string pause;
+            if (!std::getline(std::cin, pause)) return;
         }
     }
 

@@ -1,21 +1,15 @@
 #include "Rules.h"
 
-#include <iostream>
-
 bool Rules::checkMatch(const Board& board, int firstSelection, int secondSelection) const {
+    if (!board.isValidSelection(firstSelection) || !board.isValidSelection(secondSelection) ||
+        firstSelection == secondSelection) return false;
     return board.valueAt(firstSelection) == board.valueAt(secondSelection);
 }
 
 void Rules::correctPair(Board& board, int firstSelection, int secondSelection) {
-    board.markMatched(firstSelection, secondSelection);
+    if (!board.markMatched(firstSelection, secondSelection)) return;
     ++matchedPairs;
     std::cout << "That's a match!\n";
-}
-
-void Rules::incorrectPair() const {
-    std::cout << "Those numbers do not match. Press Enter to hide them.";
-    std::cin.ignore(10000, '\n');
-    std::cin.get();
 }
 
 void Rules::recordAttempt() { ++attempts; }

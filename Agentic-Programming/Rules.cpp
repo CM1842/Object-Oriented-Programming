@@ -9,6 +9,11 @@ bool Rules::checkMatch(const Board& board, int firstSelection, int secondSelecti
 }
 
 void Rules::correctPair(Board& board, int firstSelection, int secondSelection) {
+    if (!board.isValidSelection(firstSelection) || !board.isValidSelection(secondSelection) ||
+        firstSelection == secondSelection || board.isMatched(firstSelection) ||
+        board.isMatched(secondSelection) || !checkMatch(board, firstSelection, secondSelection)) {
+        return;
+    }
     if (!board.markMatched(firstSelection, secondSelection)) return;
     ++matchedPairs;
     std::cout << "That's a match!\n";

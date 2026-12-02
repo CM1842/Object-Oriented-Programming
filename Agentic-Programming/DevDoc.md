@@ -1,0 +1,55 @@
+Memory Guessing Game
+
+Purpose:
+Phasor link: https://phaser.io/oss/examples/v4.1.0/games/card%20memory/view/card-memory 
+
+Create a game that counts the number of attempts it takes for a user to match cards with numbers on a 4x4 grid. The main objective of the game is to take in the user's input, check if the two cards selected match and add an attempt. If the two cards clicked by the user has the same number, keep the number revealed and add an attempt. If two cards clicked by the user has different numbers, keep the numbers hidden and add an attempt. The game ends when all pairs are found.
+
+Design:
+Game Class:
+The Game class should have the possible numbers stored in a vector and the current and previous input from the user. 
+
+Board Class:
+The Board class should handle the setup of the 4x4 grid and the assignment of numbers associated with each square on the grid. A constraint for this would be to check if 8 pairs of numbers are on the board. 
+
+Rules Class:
+The Rules class should handle all the conditions. The goal of this class is to create functions that determine the output based on the user selections. If the user selects the same number, then the squares should stay reveal. Alternativly, if the user selects different numbers, then the squares should be shown and then rehidden. In both conditions correct or incorrect pairs, an attempt should be added after two squares are clicked by the user. Once all pairs are found, then the game will end and display the number of attempts it took. Some constrains would be to make sure the user doesn't select the same square for one round. Another constraint would be to make sure the user doesn't click an already revealed square.
+
+UML diagram:
+Game
+-vector <int> numbers
+-pSelection:int
+-cSelection:int
+
++startGame():void
++input():void
+
+
+Board
+-int grid[4][4]
+
++createGrid:void
++randomNum():void
++checkPairs():bool
++displayBoard():void
+
+
+Rules
+-attemps:int
+-matched:int
+
++checkMatch(int pSelection, int cSelection):bool
++correctPair():void
++incorrectPair():void
++gameOver:bool
++displayScore():void
+
+Methods of Execution and Validation:
+Developer Agent:
+Responsible for creating all the code for the game.
+
+Evaluator Agent:
+Review the code that the Developer Agent created and check if it followed development document and follows object oriented programming principles.
+
+Tester Agent:
+Run the application and verify the game works as described in the development document.

@@ -46,10 +46,13 @@ Rules
 
 Methods of Execution and Validation:
 Developer Agent:
-Responsible for creating all the code for the game.
+Responsible for creating all the code for the game based on the development document.
 
 Evaluator Agent:
 Review the code that the Developer Agent created and check if it followed development document and follows object oriented programming principles.
 
 Tester Agent:
 Run the application and verify the game works as described in the development document.
+
+Programmer in the loop:
+I will look at the suggestions from the Evaluator Agent and determine what needs to be changed. 

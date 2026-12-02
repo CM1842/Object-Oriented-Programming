@@ -1,5 +1,7 @@
 #include "Rules.h"
 
+#include <iostream>
+
 bool Rules::checkMatch(const Board& board, int firstSelection, int secondSelection) const {
     if (!board.isValidSelection(firstSelection) || !board.isValidSelection(secondSelection) ||
         firstSelection == secondSelection) return false;

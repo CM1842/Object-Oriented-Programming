@@ -55,4 +55,6 @@ Tester Agent:
 Run the application and verify the game works as described in the development document.
 
 Programmer in the loop:
-I will look at the suggestions from the Evaluator Agent and determine what needs to be changed. 
+I will look at the suggestions from the Evaluator Agent and determine what needs to be changed. The code ran in the terminal, so I'm going to extend the code to run on a website.
+
+Website: The website should display 16 squares with numbers behind each of them. Then, instead of using rows and columns, allow the user to click on the specific square they want to select.

@@ -1,11 +1,11 @@
-Memory Guessing Game
+# Memory Guessing Game
 
-Purpose:
+## Purpose:
 Phasor link: https://phaser.io/oss/examples/v4.1.0/games/card%20memory/view/card-memory 
 
 Create a game that counts the number of attempts it takes for a user to match cards with numbers on a 4x4 grid. The main objective of the game is to take in the user's input, check if the two cards selected match and add an attempt. If the two cards clicked by the user has the same number, keep the number revealed and add an attempt. If two cards clicked by the user has different numbers, keep the numbers hidden and add an attempt. The game ends when all pairs are found.
 
-Design:
+## Design:
 Game Class:
 The Game class should have the possible numbers stored in a vector and the current and previous input from the user. 
 
@@ -44,7 +44,7 @@ Rules
 +gameOver:bool
 +displayScore():void
 
-Methods of Execution and Validation:
+## Methods of Execution and Validation:
 Developer Agent:
 Responsible for creating all the code for the game based on the development document.
 
@@ -54,10 +54,10 @@ Review the code that the Developer Agent created and check if it followed develo
 Tester Agent:
 Run the application and verify the game works as described in the development document.
 
-Programmer in the loop:
-I will look at the suggestions from the Evaluator Agent and determine what needs to be changed. The code ran in the terminal, so I'm going to extend the code to run on a website.
+## Programmer in the loop:
+I will look at the suggestions from the Evaluator Agent and determine what needs to be changed. The code ran in the terminal, so I'm going to extend the code to run on a website. 
 
-Website: The website should display 16 squares with numbers behind each of them. Then, instead of using rows and columns, allow the user to click on the specific square they want to select.
+Prompt For Website:  The website should display 16 squares with numbers behind each of them. Then, instead of using rows and columns, allow the user to click on the specific square they want to select.
 
 1st Iteration:
 The Developer agent created the code based on the development document. Afterwards, the Evaluator agent brought up an edge case that would change the code if the vector with all the numbers was less than 16. I asked the agent to fix the issue and also change how the user inputs work. The Tester agent tested the code and it worked.

@@ -58,3 +58,12 @@ Programmer in the loop:
 I will look at the suggestions from the Evaluator Agent and determine what needs to be changed. The code ran in the terminal, so I'm going to extend the code to run on a website.
 
 Website: The website should display 16 squares with numbers behind each of them. Then, instead of using rows and columns, allow the user to click on the specific square they want to select.
+
+1st Iteration:
+The Developer agent created the code based on the development document. Afterwards, the Evaluator agent brought up an edge case that would change the code if the vector with all the numbers was less than 16. I asked the agent to fix the issue and also change how the user inputs work. The Tester agent tested the code and it worked.
+ 
+2nd Iteration:
+After having the Evaluator and Tester agent check the code and alter it, the Evaluator brought up another potential issue that doesn’t check if the two values are already matched. The Developer agent made the changes from and the code runs with no issues.
+
+3rd Iteration:
+The Developer agent added the code to a website. I asked the agent to keep the remaining code the same and create a web interface for the game. The Evaluator and Tester checked the code and there were no issues.
